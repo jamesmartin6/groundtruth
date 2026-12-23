@@ -1,5 +1,7 @@
 # Decision Log
 
+Claude made these decisions while building and wrote this log. James approved the hosting setup. See [AI_LOG.md](AI_LOG.md) for who did what.
+
 ## The user and the problem
 
 A data manager gets one file a week made of five feeds and has to say which numbers are right. Success is one screen that shows what arrived, what was fixed and what needs a decision, and an answer when someone asks "where did this price come from?"
