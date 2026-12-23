@@ -6,9 +6,11 @@ Claude (Opus 5.6), used from the Claude side panel in Chrome with a cloud worksp
 
 ## Three prompts that mattered
 
-1. "use claude code to complete this challenge" (typo corrected). This one instruction produced the first full version. The AI made the track, stack and rule choices recorded in the decision log.
-2. TODO
-3. TODO
+There was one product prompt. The others were approvals and handoffs, so this section is shorter than the template expects.
+
+1. "use claude code to comolete this challenge". It produced the first full version. The AI made the track, stack and rule choices recorded in the decision log.
+2. "yes", in reply to a request to create the public repo, deploy to Vercel and add a free Neon database. It moved the project from local to live.
+3. "yes", in reply to a request to install the Claude and Vercel GitHub Apps with access to this repo only. It let the AI push code and Vercel deploy it.
 
 ## Where the AI was wrong
 
@@ -25,12 +27,14 @@ Claude (Opus 5.6), used from the Claude side panel in Chrome with a cloud worksp
 - A 5,000 row file
 - Pages checked at desktop and phone width
 
-TODO: what I checked by hand.
+- On the live URL: import, one review decision, export, a redeploy, the decision still present afterwards, then undo
+
+The AI ran all of these checks. No manual check by James is recorded here yet.
 
 ## What I did without AI
 
-TODO
+James chose the challenge, created and verified the accounts, approved the repo, deployment and app access, and accepted the Neon terms. The AI did the design, code, tests and written drafts.
 
 ## Full history
 
-TODO: link to the shared conversation.
+[AI_HISTORY.md](AI_HISTORY.md) lists every prompt and what the AI did in response. It is a record written by the AI, not a raw export.

@@ -4,7 +4,7 @@ Turns messy property feeds into one list people can trust, and shows what was fi
 
 **Live URL:** https://groundtruth-beta-two.vercel.app
 **Track:** 3, Messy Property Data
-**Video walkthrough:** TODO
+**Video walkthrough:** not recorded yet
 
 ## The problem
 
@@ -84,7 +84,7 @@ The damage is our own invention, so treat this as a regression check, not a prom
 
 ## AI usage
 
-See [AI_LOG.md](AI_LOG.md). Full history: TODO
+See [AI_LOG.md](AI_LOG.md). Interaction record: [AI_HISTORY.md](AI_HISTORY.md)
 
 ## Known limitations
 
