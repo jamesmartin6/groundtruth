@@ -37,4 +37,6 @@ James chose the challenge, created and verified the accounts, approved the repo,
 
 ## Full history
 
-[AI_HISTORY.md](AI_HISTORY.md) lists every prompt and what the AI did in response. It is a record written by the AI, not a raw export.
+Shared conversation: https://claude.ai/share/cf8b2114-b9e0-405b-8c5d-827b5b75bfd2
+
+[AI_HISTORY.md](AI_HISTORY.md) is a shorter summary written by the AI.

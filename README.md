@@ -84,7 +84,7 @@ The damage is our own invention, so treat this as a regression check, not a prom
 
 ## AI usage
 
-See [AI_LOG.md](AI_LOG.md). Interaction record: [AI_HISTORY.md](AI_HISTORY.md)
+See [AI_LOG.md](AI_LOG.md). Full conversation: https://claude.ai/share/cf8b2114-b9e0-405b-8c5d-827b5b75bfd2. Prompt summary: [AI_HISTORY.md](AI_HISTORY.md)
 
 ## Known limitations
 
