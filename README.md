@@ -4,7 +4,7 @@ Turns messy property feeds into one list people can trust, and shows what was fi
 
 **Live URL:** https://groundtruth-beta-two.vercel.app
 **Track:** 3, Messy Property Data
-**Video walkthrough:** not recorded yet
+**Video walkthrough:** [docs/walkthrough.mp4](https://github.com/jamesmartin6/groundtruth/blob/main/docs/walkthrough.mp4) (3:46)
 
 ## The problem
 

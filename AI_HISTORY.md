@@ -12,6 +12,8 @@ Tool: Claude (Opus 5.6), one conversation, December 22, 2026. Times are US Easte
 | 21:58 | "i already did the verify" | Found the first deploy failing without a database. Opened Neon setup and stopped at its terms. |
 | 23:19 | "I pressed accept and create." | Created and connected the free database, redeployed, tested the live site, updated the documents. |
 | 23:31 | "finish everyhting for me" | Completed the AI log and this record, and drafted the video script and submission message. |
+| 23:53 to 01:05 | Seven short questions about the chat link, the README table, the video rules and the script | Explained how to share the chat and wrote the video script, then revised it for one tab and a longer length. |
+| 01:19 | "here is the vidoe, add it to the github and tell me what else u need for the githb to be reafy to submit" | Compressed James's recording, cropped out the browser tab strip, and added it to the repo. |
 
 ## Turning points in the build
 

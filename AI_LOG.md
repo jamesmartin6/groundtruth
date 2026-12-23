@@ -33,7 +33,7 @@ The AI ran all of these checks. No manual check by James is recorded here yet.
 
 ## What I did without AI
 
-James chose the challenge, created and verified the accounts, approved the repo, deployment and app access, and accepted the Neon terms. The AI did the design, code, tests and written drafts.
+James chose the challenge, created and verified the accounts, approved the repo, deployment and app access, accepted the Neon terms, and recorded the video walkthrough. The AI did the design, code, tests and written drafts, including the video script.
 
 ## Full history
 
