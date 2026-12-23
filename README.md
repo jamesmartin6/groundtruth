@@ -2,7 +2,7 @@
 
 Turns messy property feeds into one list people can trust, and shows what was fixed, what was combined, and what a person still has to decide.
 
-**Live URL:** TODO
+**Live URL:** https://groundtruth-beta-two.vercel.app
 **Track:** 3, Messy Property Data
 **Video walkthrough:** TODO
 
