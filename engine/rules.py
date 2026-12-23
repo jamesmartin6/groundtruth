@@ -61,7 +61,7 @@ REVIEW_GAP = {
     "rent_estimate_monthly": 0.10,
 }
 
-# If no source has one of these, ask a person. Only a missing price blocks the property.
+# If no source has one of these, ask a person. Only a missing price puts it on hold.
 ASK_IF_MISSING = ["list_price", "zip", "sqft", "beds", "baths"]
 BLOCKING_FIELDS = ["list_price"]
 
@@ -82,6 +82,7 @@ SOURCES = {
 }
 
 # Two different addresses that match on all of these might be one house entered twice.
+# They stay on hold until a person has checked them.
 TWIN_FIELDS = ["city", "state", "year_built", "lot_sqft", "arv_estimate", "rent_estimate_monthly"]
 STREET_SIMILARITY = 0.85
 

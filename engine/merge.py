@@ -60,6 +60,7 @@ def build(records, decisions):
         reviews[ask["fingerprint"]] = ask
         for key in ask["members"]:
             properties[key]["possible_duplicate"] = True
+            properties[key]["status"] = "on_hold"
     return properties, reviews
 
 
@@ -241,7 +242,7 @@ def possible_duplicates(properties, decisions, aliases):
         why = sorted({text for pair, text in reasons.items() if pair <= cluster})
         yield {
             "fingerprint": fingerprint("possible_duplicate", sorted(cluster)),
-            "kind": "possible_duplicate", "property_key": members[0], "field": None, "blocking": False,
+            "kind": "possible_duplicate", "property_key": members[0], "field": None, "blocking": True,
             "options": [], "suggested": None, "removed": [], "evidence": sorted(cluster),
             "reason": " ".join(why), "members": members,
         }

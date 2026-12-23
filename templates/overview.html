@@ -13,7 +13,7 @@
 </div>
 <div class="actions">
   {% if counts.reviews_total %}<a class="button" href="/review">Review {{ counts.reviews_total }} questions</a>
-  <span>{% if counts.reviews_blocking %}{{ counts.reviews_blocking }} of them keep a property on hold.{% else %}None of them block a property.{% endif %}</span>
+  <span>{% if counts.reviews_blocking %}{{ counts.reviews_blocking }} of them keep {{ counts.on_hold }} properties on hold. Answer those first.{% else %}None of them block a property.{% endif %}</span>
   {% else %}<span>Nothing is waiting for a person.</span>{% endif %}
   <a class="button plain" href="/export.csv">Export clean data</a>
 </div>

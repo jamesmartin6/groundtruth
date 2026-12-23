@@ -21,7 +21,7 @@ There was one product prompt. The others were approvals and handoffs, so this se
 
 ## How the work was verified
 
-- 70 automated tests, including end-to-end tests on a real Postgres database
+- 71 automated tests, including end-to-end tests on a real Postgres database
 - 200 generated files with a known answer key (`scripts/evaluate.py`)
 - Export compared before and after a server restart, and before and after a rollback: identical
 - A 5,000 row file
@@ -33,7 +33,9 @@ The AI ran all of these checks. No manual check by James is recorded here yet.
 
 ## What I did without AI
 
-James chose the challenge, created and verified the accounts, approved the repo, deployment and app access, accepted the Neon terms, and recorded the video walkthrough. The AI did the design, code, tests and written drafts, including the video script.
+James reviewed three of the AI's rules. He kept two and overruled one: possible duplicates are no longer exported until a person has checked them. His reasons are in the [decision log](DECISION_LOG.md).
+
+He also chose the challenge, created and verified the accounts, approved the repo, deployment and app access, accepted the Neon terms, and recorded the video walkthrough. The AI did the rest: the first design, the code, the tests and the written drafts, including the video script.
 
 ## Full history
 

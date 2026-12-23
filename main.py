@@ -214,13 +214,13 @@ def export():
         properties = [p for p in store.get_properties(db) if p["status"] in ("ready", "incomplete")]
     output = io.StringIO()
     writer = csv.writer(output)
-    writer.writerow(["property_id", *rules.FIELDS, "trust_status", "missing_fields", "possible_duplicate", "sources", "source_rows"])
+    writer.writerow(["property_id", *rules.FIELDS, "trust_status", "missing_fields", "sources", "source_rows"])
     for item in properties:
         values = item["values"]
         writer.writerow([safe_cell(cell) for cell in [
             item["id"], *[values[field] for field in rules.FIELDS], item["status"],
             "; ".join(field for field in rules.FIELDS if values[field] is None),
-            "yes" if item["possible_duplicate"] else "no", "; ".join(item["sources"]), len(item["record_ids"]),
+            "; ".join(item["sources"]), len(item["record_ids"]),
         ]])
     return Response(output.getvalue(), media_type="text/csv",
                     headers={"Content-Disposition": 'attachment; filename="clean-properties.csv"'})

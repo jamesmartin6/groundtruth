@@ -1,6 +1,15 @@
 # Decision Log
 
-Claude made these decisions while building and wrote this log. James approved the hosting setup. See [AI_LOG.md](AI_LOG.md) for who did what.
+Claude proposed the first version of these rules and drafted this log. James then reviewed three of them, kept two and overruled one. See [AI_LOG.md](AI_LOG.md) for who did what.
+
+## What James decided
+
+Reasons are in his words, with spelling corrected.
+
+- **Overruled: possible duplicates stay out of the export until a person has checked them.** Claude had exported them with a warning. "I think it is better to just export the checked houses. I don't want it to export any wrong or inaccurate results, even if there is a warning."
+  The cost is real: 119 of the 120 seed addresses have a lookalike, so 1 house can be exported right after import. Answering 29 questions frees the rest, and 113 can be exported once they are all judged to be separate houses.
+- **Kept: a price gap over 3% goes to a person.** "Any lower, and the person would have so many to review, and that is a lot of unwanted work, but anything higher than 3 would be too inaccurate."
+- **Kept: when prices are close, the more trusted source wins.** "That's what I thought would yield the most accurate results."
 
 ## The user and the problem
 
@@ -10,11 +19,11 @@ A data manager gets one file a week made of five feeds and has to say which numb
 
 1. **Decision (product):** Match houses on cleaned address, city and state only. Ask about lookalikes.
    **Options:** Match on `id`; match on attributes; match on address.
-   **Why:** 20 of 91 ids point at more than one address. Attributes would shrink 120 addresses to 30. That could be right, but a wrong merge hides a real house and a missed one only leaves an extra row. So 29 groups go to a person, tagged "possible duplicate" but still exported.
+   **Why:** 20 of 91 ids point at more than one address. Attributes would shrink 120 addresses to 30. That could be right, but a wrong merge hides a real house and a missed one only leaves an extra row. So 29 groups go to a person, and their houses stay on hold until then.
 
 2. **Decision (product):** Fix format, remove impossible values, reject only rows with no usable address.
    **Options:** Reject any bad row; guess missing values; remove the bad value and keep the row.
-   **Why:** A $12 price says nothing about whether the bed count is right. The bad value is dropped and filled from another row for the same house if possible. Only a missing or disputed price puts a property on hold. A missing ZIP does not.
+   **Why:** A $12 price says nothing about whether the bed count is right. The bad value is dropped and filled from another row for the same house if possible. A missing or disputed price puts a property on hold. A missing ZIP does not.
 
 3. **Decision (product):** The winning source depends on the field, and a person settles big gaps.
    **Options:** One global ranking; majority vote; newest wins.

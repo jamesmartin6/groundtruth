@@ -20,14 +20,16 @@ Five sources describe the same houses and disagree. Teams keep private spreadshe
 
 Then press **The next week** to see sources get better or worse, and **A broken feed** to see a bad file held away from the clean data.
 
-Result on the seed file: 187 rows, 120 houses, 7 on hold, 87 questions.
+Result on the seed file: 187 rows become 120 houses and 87 questions. 119 houses start on hold because each has a lookalike address. Answering those 29 questions frees them, except 7 that also need a price.
+
+The video was recorded before possible duplicates were put on hold, so it shows more houses ready than the live app does. The reason for the change is in the [decision log](DECISION_LOG.md).
 
 ## Key decisions
 
 Full version: [DECISION_LOG.md](DECISION_LOG.md)
 
 1. Rows are the same house only if address, city and state match. The `id` column is ignored because 20 of its 91 values point at more than one address.
-2. Matching attributes at different addresses are a question, never an automatic merge. The seed file has 120 addresses but only 30 sets of year built and lot size.
+2. Matching attributes at different addresses are a question, never an automatic merge, and those houses are not exported until a person answers. The seed file has 120 addresses but only 30 sets of year built and lot size.
 3. Imported rows are never edited. Clean data is rebuilt from rows plus decisions, which makes rollback and undo simple.
 
 ## Architecture

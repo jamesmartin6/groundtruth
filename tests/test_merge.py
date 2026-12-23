@@ -104,6 +104,15 @@ def test_twin_addresses_are_asked_about_and_never_merged():
     assert [r["kind"] for r in reviews.values()] == ["possible_duplicate"]
 
 
+def test_possible_duplicates_are_on_hold_until_a_person_answers():
+    rows = [record(1), record(2, address="99 Elm Ct"), record(3, address="5 Fir Rd", lot_sqft="9999")]
+    a, b, c = (r["key"] for r in rows)
+    properties, _ = merge.build(rows, [])
+    assert [properties[k]["status"] for k in (a, b, c)] == ["on_hold", "on_hold", "ready"]
+    properties, _ = merge.build(rows, [decision("separate", a, members=[a, b])])
+    assert [properties[k]["status"] for k in (a, b, c)] == ["ready", "ready", "ready"]
+
+
 def test_merge_separate_and_partial_merge():
     rows = [record(1), record(2, address="99 Elm Ct"), record(3, address="55 Ash Ln")]
     a, b, c = (r["key"] for r in rows)

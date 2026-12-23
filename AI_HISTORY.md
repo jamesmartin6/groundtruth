@@ -14,9 +14,11 @@ Tool: Claude (Opus 5.6), one conversation, December 22, 2026. Times are US Easte
 | 23:31 | "finish everyhting for me" | Completed the AI log and this record, and drafted the video script and submission message. |
 | 23:53 to 01:05 | Seven short questions about the chat link, the README table, the video rules and the script | Explained how to share the chat and wrote the video script, then revised it for one tab and a longer length. |
 | 01:19 | "here is the vidoe, add it to the github and tell me what else u need for the githb to be reafy to submit" | Compressed James's recording, cropped out the browser tab strip, and added it to the repo. |
+| 02:05 | "just add thing ti the reop that show my judgement" | Asked James four questions about the rules. Built his decision to hold possible duplicates, and recorded his answers and reasons in the decision log. |
 
 ## Turning points in the build
 
 1. Profiling showed 120 addresses but only 30 sets of year built and lot size, and 20 ids that point at more than one address. Matching was limited to the address, and lookalikes became questions.
 2. A script that damages clean data found 1.40% of values wrong with no warning. The conflict rule was changed so an outvoted source goes to a person. The rate fell to 0.76%.
 3. Screenshots showed scrambled fields and local times labelled UTC. Both were fixed and tested.
+4. James overruled the rule that exported possible duplicates with a warning. They now stay on hold until checked.

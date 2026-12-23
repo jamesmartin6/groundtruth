@@ -34,8 +34,15 @@ def exported(client):
     return list(csv.DictReader(io.StringIO(client.get("/export.csv").text)))
 
 
+def keep_all_lookalikes_separate(client):
+    for row in query("SELECT fingerprint FROM reviews WHERE kind = 'possible_duplicate'"):
+        client.post(f"/review/{row['fingerprint']}", data={"action": "separate"})
+
+
 def test_import_review_export(client):
     assert "187 rows became 120 houses" in sample(client).text
+    assert len(exported(client)) == 1  # every other house has a lookalike nobody has checked
+    keep_all_lookalikes_separate(client)
     before = exported(client)
     assert len(before) == 113 and all(row["list_price"] for row in before)
 
@@ -56,7 +63,7 @@ def test_import_review_export(client):
 
 def test_typed_values_follow_the_same_rules(client):
     sample(client)
-    ask = query("SELECT fingerprint FROM reviews WHERE blocking LIMIT 1")[0]["fingerprint"]
+    ask = query("SELECT fingerprint FROM reviews WHERE kind = 'missing' AND blocking LIMIT 1")[0]["fingerprint"]
     assert "must be a number" in client.post(f"/review/{ask}", data={"action": "set", "typed": "12"}).text
     assert "is needed" in client.post(f"/review/{ask}", data={"action": "unknown"}).text
     assert query("SELECT count(*) AS n FROM decisions")[0]["n"] == 0
@@ -73,6 +80,7 @@ def test_merge_then_undo(client):
 
 def test_bad_feed_is_held_and_changes_nothing(client):
     sample(client)
+    keep_all_lookalikes_separate(client)
     before = exported(client)
     assert "This file is held" in sample(client, "bad").text
     assert exported(client) == before
@@ -80,6 +88,7 @@ def test_bad_feed_is_held_and_changes_nothing(client):
 
 def test_rollback_restores_the_previous_data(client):
     sample(client)
+    keep_all_lookalikes_separate(client)
     before = exported(client)
     sample(client, "week-2")
     assert exported(client) != before

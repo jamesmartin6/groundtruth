@@ -16,7 +16,7 @@
 <input type="hidden" name="kind" value="{{ kind or '' }}">
 {% if r.kind == 'possible_duplicate' %}
   <h2>Are these {{ r.members|length }} addresses one house?</h2>
-  <p>{{ p['values'].city }}, {{ p['values'].state }}. {{ r.reason }}</p>
+  <p>{{ p['values'].city }}, {{ p['values'].state }}. {{ r.reason }} <b>All of them are on hold until this is answered.</b></p>
   <div class="scroll"><table>
   <thead><tr><th>Same house</th><th>Keep this address</th><th>Address</th><th class="num">Rows</th><th class="num">Price</th><th class="num">Beds</th><th class="num">Baths</th><th class="num">Sq ft</th></tr></thead><tbody>
   {% for m in r.members %}{% set q = properties[m] %}<tr>
