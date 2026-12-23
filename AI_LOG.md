@@ -37,6 +37,6 @@ James chose the challenge, created and verified the accounts, approved the repo,
 
 ## Full history
 
-Shared conversation: https://claude.ai/share/cf8b2114-b9e0-405b-8c5d-827b5b75bfd2
+Transcript: [AI_TRANSCRIPT.md](AI_TRANSCRIPT.md). It has the prompts and replies, with tool steps left out and some long passages summarized.
 
 [AI_HISTORY.md](AI_HISTORY.md) is a shorter summary written by the AI.

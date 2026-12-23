@@ -1,6 +1,6 @@
 # AI interaction record
 
-Tool: Claude (Opus 5.6), one conversation, December 22, 2026. Times are US Eastern. Prompts are quoted as typed. The responses are summaries written by the AI, not a raw export. The full conversation is at https://claude.ai/share/cf8b2114-b9e0-405b-8c5d-827b5b75bfd2
+Tool: Claude (Opus 5.6), one conversation, December 22, 2026. Times are US Eastern. Prompts are quoted as typed. The responses are summaries written by the AI, not a raw export. A longer transcript is in [AI_TRANSCRIPT.md](AI_TRANSCRIPT.md).
 
 | Time | Prompt | What the AI did |
 | --- | --- | --- |
