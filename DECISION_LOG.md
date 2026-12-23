@@ -50,7 +50,7 @@ Login, editable rules, AI matching and pagination. Each adds surface without imp
 - The damage test showed 1.40% of values wrong with nobody warned. Cause: the trusted source won even when other sources agreed against it. Outvoted values now go to a person. The rate fell to 0.76%, and over half of the rest are houses with one source, where nothing can be compared.
 - Postgres JSONB does not keep key order, so the property page listed fields at random. Tests passed. A screenshot showed it. There is now a test.
 - Times were labelled UTC but shown in the database's own time zone. Also found in a screenshot, fixed and tested.
-- Deployment: TODO, write down what happened.
+- The first Vercel deploy built, but every page showed "This page is unavailable". The app creates its tables on startup and no database was attached yet. After Neon was connected, a new push redeployed it and `/health` returned ok. The import, a review decision and the export were then checked on the live URL.
 
 ## Hosting and cost
 
