@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Review{% endblock %}
+{% block content %}
+<h1>{{ total }} questions need a person</h1>
+<nav class="tabs">
+  <a class="{{ 'on' if not kind }}" href="/review">All {{ total }}</a>
+  {% for k, label in [('conflict','Sources disagree'),('missing','Missing value'),('possible_duplicate','Possible duplicate')] %}
+  <a class="{{ 'on' if kind == k }}" href="/review?kind={{ k }}">{{ label }} {{ tabs[k] }}</a>{% endfor %}
+</nav>
+{% if not reviews %}<p class="lead">Nothing here. Everything that can be decided has been.</p>{% endif %}
+
+{% for r in reviews %}
+{% set p = properties[r.property_key] %}
+<article class="ask {{ 'hold' if r.blocking }}" id="{{ r.fingerprint }}">
+<form method="post" action="/review/{{ r.fingerprint }}">
+<input type="hidden" name="kind" value="{{ kind or '' }}">
+{% if r.kind == 'possible_duplicate' %}
+  <h2>Are these {{ r.members|length }} addresses one house?</h2>
+  <p>{{ p['values'].city }}, {{ p['values'].state }}. {{ r.reason }}</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Same house</th><th>Keep this address</th><th>Address</th><th class="num">Rows</th><th class="num">Price</th><th class="num">Beds</th><th class="num">Baths</th><th class="num">Sq ft</th></tr></thead><tbody>
+  {% for m in r.members %}{% set q = properties[m] %}<tr>
+    <td><input type="checkbox" name="members" value="{{ m }}" aria-label="{{ q['values'].address }} is the same house"></td>
+    <td><input type="radio" name="keep" value="{{ m }}" aria-label="Keep {{ q['values'].address }}" {{ 'checked' if loop.first }}></td>
+    <td><a href="/properties/{{ q.id }}">{{ q['values'].address }}</a></td><td class="num">{{ q.record_ids|length }}</td>
+    <td class="num">{{ q['values'].list_price|show('list_price') }}</td><td class="num">{{ q['values'].beds|show }}</td><td class="num">{{ q['values'].baths|show }}</td><td class="num">{{ q['values'].sqft|show('sqft') }}</td>
+  </tr>{% endfor %}</tbody></table></div>
+  <label class="note">Note for the record <input name="note" maxlength="300"></label>
+  <div class="actions"><button class="button" name="action" value="separate">All different houses</button><button class="button plain" name="action" value="merge">Merge ticked rows</button></div>
+{% else %}
+  <h2><a href="/properties/{{ p.id }}">{{ p['values'].address }}, {{ p['values'].city }}</a></h2>
+  <p>{{ r.reason }}{% if r.blocking %} <b>On hold until this is answered.</b>{% endif %}</p>
+  {% if r.options %}<fieldset><legend>{{ LABELS[r.field] }}</legend>
+  {% for o in r.options %}<label class="option"><input type="radio" name="value" value="{{ o.value }}" {{ 'checked' if o.value == r.suggested }}> <b>{{ o.value|show(r.field) }}</b> <span>{{ o.sources|join(', ') }}{% if o.value == r.suggested %} (suggested){% endif %}</span></label>{% endfor %}</fieldset>{% endif %}
+  {% if r.removed %}<p class="quiet">Not used: {% for x in r.removed %}{{ x.value }} from {{ x.source }} ({{ x.reason }}){{ '; ' if not loop.last }}{% endfor %}</p>{% endif %}
+  {% if r.field == 'list_price' and p['values'].arv_estimate %}<p class="quiet">For context: estimated value after repair is {{ p['values'].arv_estimate|show('arv_estimate') }}, repairs {{ p['values'].repair_estimate|show('repair_estimate') }}.</p>{% endif %}
+  <div class="inputs">
+    <label>{{ 'Or enter another value' if r.options else 'Enter ' + (LABELS[r.field] if r.field == 'zip' else LABELS[r.field]|lower) }} <input name="typed" inputmode="decimal" autocomplete="off"></label>
+    <label>Note for the record <input name="note" maxlength="300"></label>
+  </div>
+  <div class="actions"><button class="button" name="action" value="set">{{ 'Approve' if r.options else 'Save value' }}</button>
+  {% if not r.blocking %}<button class="button plain" name="action" value="unknown">Accept as unknown</button>{% endif %}
+  <button class="danger" name="action" value="exclude">Reject property</button></div>
+{% endif %}
+</form>
+</article>
+{% endfor %}
+
+{% if recent %}<section><h2>Recent decisions</h2><ul class="log">
+{% for d in recent %}<li><span>{{ d.actor }}
+{% if d.action == 'set' and d.value is none %}accepted {{ LABELS[d.field]|lower }} as unknown for {{ d.property_key|street }}
+{% elif d.action == 'set' %}set {{ LABELS[d.field]|lower }} to {{ d.value|show(d.field) }} for {{ d.property_key|street }}
+{% elif d.action == 'exclude' %}rejected {{ d.property_key|street }}
+{% elif d.action == 'merge' %}merged {{ d.value|length + 1 }} addresses into {{ d.property_key|street }}
+{% else %}kept {{ d.members|length }} addresses separate, including {{ d.property_key|street }}{% endif %}{% if d.note %}: {{ d.note }}{% endif %}</span>
+<form method="post" action="/decisions/{{ d.id }}/undo"><button class="link">Undo</button></form></li>{% endfor %}
+</ul></section>{% endif %}
+<section><form class="inputs" method="post" action="/reviewer"><label>Your name, saved with each decision <input name="name" value="{{ actor }}" maxlength="60"></label><button class="button plain">Save name</button></form></section>
+{% endblock %}

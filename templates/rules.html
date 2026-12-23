@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Rules{% endblock %}
+{% block content %}
+<h1>The rules, in plain words</h1>
+<p class="lead">The numbers here are read from the running code, so this page cannot drift from what the product does.</p>
+<section><h2>Fix, ask or keep out</h2><dl>
+<dt>Fixed automatically</dt><dd>The meaning is certain and only the format is wrong: capital letters, spaces, Street or St, $144,000.0, 2,630 sqft, ZIP+4, known city misspellings.</dd>
+<dt>Removed, then filled or asked</dt><dd>The value is blank or cannot be true. If another row for the same house has a good value, that is used. If not, a person is asked about price, ZIP, square feet, beds and baths. Other fields stay blank and are listed in the export.</dd>
+<dt>Kept out</dt><dd>The row has no house number and street, no city or no recognised state, so it cannot be tied to a house.</dd></dl></section>
+<section><h2>Same house</h2><dl>
+<dt>Combined automatically</dt><dd>Same address, city and state after cleaning. The incoming id is ignored because one id often points at several addresses.</dd>
+<dt>Asked first</dt><dd>Different addresses with the same year built, lot size, estimated value and rent, or the same house number on a nearly identical street name. A wrong merge hides a real house, so these are never automatic.</dd></dl></section>
+<section><h2>Which source wins</h2><p>If sources agree, that value is used. If not, the most trusted source for that kind of field wins.</p><dl>
+<dt>Facts about the building</dt><dd>{{ rules.PHYSICAL_TRUST|join(', then ') }}</dd>
+<dt>Price, estimates, status and dates</dt><dd>{{ rules.MARKET_TRUST|join(', then ') }}</dd>
+<dt>A person decides instead when values differ by more than</dt><dd>{% for f, g in rules.REVIEW_GAP.items() %}{{ LABELS[f] }}: {{ (g * 100)|int }}%{{ '. ' if not loop.last }}{% endfor %}. Any ZIP disagreement is also asked, and so is any case where the most trusted source is outvoted on price, ZIP, square feet, beds or baths.</dd></dl></section>
+<section><h2>Believable ranges</h2><div class="scroll"><table><thead><tr><th>Field</th><th class="num">Lowest</th><th class="num">Highest</th></tr></thead><tbody>{% for f, (low, high) in rules.LIMITS.items() %}<tr><td>{{ LABELS[f] }}</td><td class="num">{{ low if f == 'year_built' else '{:,}'.format(low) }}</td><td class="num">{{ high if f == 'year_built' else '{:,}'.format(high) }}</td></tr>{% endfor %}</tbody></table></div>
+<p>A price below {{ (rules.PRICE_TO_ARV[0] * 100)|int }}% or above {{ (rules.PRICE_TO_ARV[1] * 100)|int }}% of the estimated value after repair is also removed.</p></section>
+<section><h2>Bad files</h2><p>A file is held away from the clean data if more than {{ (rules.HOLD_IF_REJECTED_SHARE * 100)|int }}% of rows have no usable address, or more than {{ (rules.HOLD_IF_NO_PRICE_SHARE * 100)|int }}% have no believable price. The same file cannot be imported twice. Any import can be rolled back.</p></section>
+{% endblock %}

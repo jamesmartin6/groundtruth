@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not imports %}
+<h1>Turn five messy property feeds into one list people trust</h1>
+<p class="lead">Import a CSV. Groundtruth fixes what is certain, combines rows about the same house, and asks a person about the rest. Every value can show where it came from.</p>
+{% else %}
+<h1>{{ counts.ready + counts.incomplete }} of {{ counts.total }} properties can be used today</h1>
+<div class="status">
+  <a href="/properties?status=ready"><b>{{ counts.ready }}</b> Ready</a>
+  <a href="/properties?status=incomplete"><b>{{ counts.incomplete }}</b> Usable, incomplete</a>
+  <a class="{{ 'hold' if counts.on_hold }}" href="/properties?status=on_hold"><b>{{ counts.on_hold }}</b> On hold</a>
+  <a href="/properties?status=excluded"><b>{{ counts.excluded }}</b> Rejected</a>
+</div>
+<div class="actions">
+  {% if counts.reviews_total %}<a class="button" href="/review">Review {{ counts.reviews_total }} questions</a>
+  <span>{% if counts.reviews_blocking %}{{ counts.reviews_blocking }} of them keep a property on hold.{% else %}None of them block a property.{% endif %}</span>
+  {% else %}<span>Nothing is waiting for a person.</span>{% endif %}
+  <a class="button plain" href="/export.csv">Export clean data</a>
+</div>
+{% endif %}
+
+<section>
+<h2>Import a file</h2>
+<form class="upload" method="post" action="/imports" enctype="multipart/form-data">
+  <label for="file">CSV file, up to 4 MB</label>
+  <input id="file" type="file" name="file" accept=".csv,text/csv" required>
+  <button class="button">Import</button>
+</form>
+{% include "_samples.html" %}
+</section>
+
+{% if imports %}
+<section><h2>Which source needs attention</h2>{% include "_sources.html" %}</section>
+<section>
+<h2>Import history</h2>
+<div class="scroll"><table>
+<thead><tr><th>Import</th><th class="num">Rows</th><th>State</th><th>When</th><th>By</th></tr></thead>
+<tbody>{% for i in imports %}<tr>
+  <td><a href="/imports/{{ i.id }}">#{{ i.id }} {{ i.filename }}</a></td><td class="num">{{ i.summary.rows }}</td>
+  <td><span class="tag {{ i.status }}">{{ {'live':'Live','held':'Held','rolled_back':'Rolled back'}[i.status] }}</span></td>
+  <td>{{ i.created_at|utc }} UTC{{ '' }}</td><td>{{ i.actor }}</td>
+</tr>{% endfor %}</tbody></table></div>
+<details><summary>Start over</summary>
+  <form method="post" action="/reset"><p>This clears every import, decision and history entry in the demo.</p><button class="danger">Clear demo data</button></form>
+</details>
+</section>
+{% endif %}
+{% endblock %}

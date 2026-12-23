@@ -1,0 +1,31 @@
+record_id,id,address,city,state,zip,property_type,beds,baths,sqft,year_built,lot_sqft,list_price,arv_estimate,repair_estimate,rent_estimate_monthly,days_listed,status,source,listed_date
+,P001,Fort Worth,76114,TX,76114,Single Family,2,3,1976,1986,5535,1525 Hickory Ln,254000,25000.0,2660.0,28,Active,Partner Feed,2026-12-20
+,P002,Atlanta,30353,GA,30353,Single Family,4,3,3082,2008,6547,2716 Willow Ln,252000,33000.0,1520.0,28,Active,Partner Feed,2026-12-20
+,P003,Fort Worth,76147,TX,76147,Townhouse,3,1,2320,1999,9925,6302 Maple Ct,449000,56000.0,3900.0,74,Active,Partner Feed,2026-12-20
+,P004,Dallas,75236,TX,75236,Single Family,4,1.5,2035,1965,5169,2765 Walnut Dr,259000,21000.0,2630.0,78,Active,Partner Feed,2026-12-20
+,P005,Houston,77061,TX,77061,Single Family,3,2,1955,1983,5084,626 Ash Dr,490000,64000.0,3500.0,28,New,Partner Feed,2026-12-20
+,P006,Atlanta,30361,GA,30361,Single Family,4,2,2470,2013,7593,9678 Magnolia Ct,213000,27000.0,1850.0,18,New,Partner Feed,2026-12-20
+,P007,Fort Worth,76177,TX,76177,Single Family,5,1,1299,1974,13064,6353 Hickory Ln,461000,37000.0,2910.0,2,Active,Partner Feed,2026-12-20
+,P008,Memphis,38174,TN,38174,Single Family,2,2,2630,1975,8889,8302 Ash Ave,372000,41000.0,2720.0,82,New,Partner Feed,2026-12-20
+,P009,Houston,77040,TX,77040,Townhouse,3,1.5,3059,1955,5290,5139 Elm St,446000,31000.0,3490.0,11,Pending,Partner Feed,2026-12-20
+,P010,Houston,77098,TX,77098,Single Family,3,3,2796,1976,9107,8936 Ash Blvd,275000,41000.0,1940.0,52,Active,Partner Feed,2026-12-20
+,P011,Indianapolis,46217,IN,46217,Single Family,2,1.5,1770,1963,5104,1264 Willow Blvd,313000,21000.0,2220.0,5,Active,Partner Feed,2026-12-20
+,P012,Atlanta,30362,GA,30362,Single Family,3,3,2838,1982,5545,4082 Ash Ln,416000,46000.0,3690.0,13,Pending,Partner Feed,2026-12-20
+,P013,Kansas City,64167,MO,64167,Single Family,3,2,1071,1967,10912,3240 Elm Ct,171000,23000.0,1120.0,24,Active,Partner Feed,2026-12-20
+,P014,Atlanta,30372,GA,30372,Duplex,5,1,2665,1967,7502,3973 Cedar Ln,165000,36000.0,1750.0,52,Active,Partner Feed,2026-12-20
+,P015,Kansas City,64147,MO,64147,Single Family,2,2,1936,2013,4958,8074 Cedar Ave,286000,36000.0,2840.0,75,New,Partner Feed,2026-12-20
+,P016,Memphis,38182,TN,38182,Single Family,2,1,2802,1975,13485,3954 Magnolia St,169000,21000.0,1520.0,77,Active,Partner Feed,2026-12-20
+,P017,Kansas City,64148,MO,64148,Duplex,4,2.5,3165,1995,9180,2245 Sycamore Blvd,273000,20000.0,2000.0,10,Active,Partner Feed,2026-12-20
+,P018,Fort Worth,76148,TX,76148,Townhouse,2,2.5,1723,1988,12666,2685 Juniper Ct,207000,29000.0,1620.0,2,New,Partner Feed,2026-12-20
+,P019,Fort Worth,76191,TX,76191,Single Family,3,2,1322,1968,12280,5718 Elm Blvd,520000,70000.0,3670.0,63,Active,Partner Feed,2026-12-20
+,P020,Fort Worth,76164,TX,76164,Townhouse,4,2,1983,1960,4158,7340 Birch Blvd,141000,17000.0,1030.0,15,Active,Partner Feed,2026-12-20
+,P021,Dallas,75236,TX,75236,Single Family,5,2,3113,1973,5684,754 Mesquite Dr,360000,27000.0,3840.0,46,New,Partner Feed,2026-12-20
+,P022,Houston,77099,TX,77099,Single Family,3,1.5,1575,2007,10267,4166 Pine Ave,152000,11000.0,1620.0,5,Pending,Partner Feed,2026-12-20
+,P023,Atlanta,30354,GA,30354,Townhouse,5,2,2282,1994,10548,1238 Ash Dr,256000,16000.0,1960.0,87,New,Partner Feed,2026-12-20
+,P024,Dallas,75224,TX,75224,Duplex,2,2,1581,1988,13446,7250 Hickory Ct,159000,12000.0,1580.0,25,Active,Partner Feed,2026-12-20
+,P025,Kansas City,64148,MO,64148,Townhouse,2,2.5,3055,1980,9067,5244 Sycamore St,326000,39000.0,2490.0,86,Pending,Partner Feed,2026-12-20
+,P026,Kansas City,64148,MO,64148,Duplex,4,2,3120,1971,12977,2952 Hickory Ct,238000,22000.0,2320.0,1,Active,Partner Feed,2026-12-20
+,P027,Atlanta,30346,GA,30346,Townhouse,3,2.5,2169,2014,9491,2881 Sycamore St,366000,39000.0,3650.0,12,Active,Partner Feed,2026-12-20
+,P028,Atlanta,30383,GA,30383,Single Family,5,1.5,1453,1958,10291,7562 Magnolia Blvd,163000,15000.0,1600.0,64,Pending,Partner Feed,2026-12-20
+,P029,Houston,77025,TX,77025,Duplex,4,3,872,1968,6184,923 Birch Ave,357000,42000.0,3070.0,60,New,Partner Feed,2026-12-20
+,P030,Indianapolis,46291,IN,46291,Single Family,4,3,2917,2009,12540,4347 Ash Ave,420000,53000.0,3520.0,63,Active,Partner Feed,2026-12-20

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Import #{{ item.id }}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="/">Overview</a></p>
+<h1>{{ item.filename }}</h1>
+{% if item.status == 'held' %}
+<div class="notice hold"><h2>This file is held. The clean data has not changed.</h2>
+<ul>{% for r in item.summary.hold_reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+<form method="post" action="/imports/{{ item.id }}/status">
+  <button class="button" name="status" value="rolled_back">Discard file</button>
+  <button class="button plain" name="status" value="live">Use it anyway</button>
+</form></div>
+{% elif item.status == 'rolled_back' %}
+<div class="notice"><h2>Rolled back. The clean data does not use this file.</h2>
+<form method="post" action="/imports/{{ item.id }}/status"><button class="button plain" name="status" value="live">Restore it</button></form></div>
+{% else %}
+<p class="lead">{{ item.summary.rows }} rows became {{ report.houses }} houses. {{ report.duplicate_rows }} rows were extra copies{% if report.rejected %}, and {{ report.rejected|length }} could not be tied to a house{% endif %}.</p>
+<div class="actions">
+  {% if counts.reviews_total %}<a class="button" href="/review">Review {{ counts.reviews_total }} questions</a>{% endif %}
+  <a class="button plain" href="/export.csv">Export clean data</a>
+</div>
+{% endif %}
+
+<section>
+<h2>Problems found, and where they stand now</h2>
+{% if report.problems %}
+<div class="scroll"><table>
+<thead><tr><th>Problem</th><th class="num">Found</th><th class="num">Fixed by rule</th><th class="num">Filled from another row</th><th class="num">Decided by a person</th><th class="num">Left blank</th><th class="num">Kept out</th><th class="num">Still open</th></tr></thead>
+<tbody>{% for code, n in report.problems %}<tr>
+  <td>{{ PROBLEMS[code] }}</td><td class="num"><b>{{ n.found }}</b></td>
+  {% for k in ['fixed','filled','decided','blank','kept_out'] %}<td class="num {{ 'zero' if not n[k] }}">{{ n[k] }}</td>{% endfor %}
+  <td class="num {{ 'zero' if not n.open else 'warn' }}">{{ n.open }}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% else %}<p>No problems found.</p>{% endif %}
+{% set orders = item.summary.date_order %}
+{% for sep, order in orders.items() if order %}<p class="quiet">Dates like 03{{ sep }}04{{ sep }}2026 were read {{ 'day' if order == 'day' else 'month' }} first, because other dates in this file only work that way.</p>{% endfor %}
+</section>
+
+<section><h2>Sources in this file</h2>{% include "_sources.html" %}</section>
+
+{% if report.rejected %}<section><h2>Rows kept out</h2>
+<div class="scroll"><table><thead><tr><th>Row</th><th>Address</th><th>City</th><th>Why</th></tr></thead><tbody>
+{% for r in report.rejected %}<tr><td>{{ r.row_no }}</td><td>{{ r.raw.address|show }}</td><td>{{ r.raw.city|show }}</td><td>{{ r.issues|map(attribute='reason')|join('. ') }}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+
+<section><details><summary>Every change to every row ({{ report.changes|length }})</summary>
+<div class="scroll"><table><thead><tr><th>Row</th><th>Field</th><th>Arrived as</th><th>Now</th><th>Why</th></tr></thead><tbody>
+{% for r, i in report.changes %}<tr><td>{{ r.row_no }}</td><td>{{ LABELS[i.field] }}</td><td>{{ i.before|show }}</td><td>{{ i.after|show(i.field) }}</td><td>{{ i.reason }}</td></tr>{% endfor %}
+</tbody></table></div></details></section>
+
+{% if item.status == 'live' %}<section><details><summary>Roll back this import</summary>
+<form method="post" action="/imports/{{ item.id }}/status"><p>The clean data is rebuilt without these rows. You can restore them later.</p><button class="danger" name="status" value="rolled_back">Roll back</button></form></details></section>{% endif %}
+{% endblock %}

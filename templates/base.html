@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Overview{% endblock %} | Groundtruth</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Groundtruth</a>
+  <nav>
+    <a href="/">Overview</a>
+    <a href="/review">Review</a>
+    <a href="/properties">Properties</a>
+    <a href="/rules">Rules</a>
+  </nav>
+</header>
+<main>
+{% if message %}<p class="message {{ 'bad' if failed }}" role="status">{{ message }}</p>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer>Synthetic data. Value, repair and rent figures are estimates.</footer>
+</body>
+</html>

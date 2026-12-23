@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ item['values'].address }}{% endblock %}
+{% block content %}
+{% set v = item['values'] %}
+<p class="crumb"><a href="/properties">Properties</a></p>
+<h1>{{ v.address }}, {{ v.city }}, {{ v.state }} {{ v.zip or '' }}</h1>
+<p><span class="tag {{ item.status }}">{{ STATUS_LABELS[item.status] }}</span>{% if item.possible_duplicate %} <a class="tag" href="/review?kind=possible_duplicate">Possible duplicate</a>{% endif %}{% if item.excluded_reason %} {{ item.excluded_reason }}{% endif %}
+Built from {{ rows|length }} row{{ 's' if rows|length != 1 }}. {{ item.id }}</p>
+<section><h2>What we believe, and why</h2>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th><th>From</th><th>Why this value</th></tr></thead><tbody>
+{% for f in FIELDS %}{% set value = v[f] %}<tr><td>{{ LABELS[f] }}</td><td><b class="{{ 'quiet' if value is none }}">{{ value|show(f) }}</b></td><td>{{ item.why[f].source or '' }}</td><td>{{ item.why[f].rule }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section><h2>What each source sent</h2>
+{% for r in rows %}<details><summary>{{ r.clean.source }}, row {{ r.row_no }} of {{ r.filename }}: {{ r.raw.address }}, {{ r.raw.list_price|show }}</summary>
+{% if r.issues %}<div class="scroll"><table><thead><tr><th>Field</th><th>Arrived as</th><th>Now</th><th>Why</th></tr></thead><tbody>{% for i in r.issues %}<tr><td>{{ LABELS[i.field] }}</td><td>{{ i.before|show }}</td><td>{{ i.after|show(i.field) }}</td><td>{{ i.reason }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>Arrived clean. Nothing was changed.</p>{% endif %}</details>{% endfor %}</section>
+{% if decisions %}<section><h2>Decisions in force</h2><ul class="log">{% for d in decisions %}<li><span>{{ d.actor }}: {{ {'set':'set a value','exclude':'rejected the property','merge':'merged addresses','separate':'kept addresses separate'}[d.action] }}{% if d.field %} ({{ LABELS[d.field]|lower }}: {{ d.value|show(d.field) }}){% endif %}{% if d.note %}. {{ d.note }}{% endif %}</span><form method="post" action="/decisions/{{ d.id }}/undo"><button class="link">Undo</button></form></li>{% endfor %}</ul></section>{% endif %}
+<section><h2>History</h2><div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Who</th><th>Field</th><th>Before</th><th>After</th><th>Why</th></tr></thead><tbody>
+{% for h in history %}<tr><td>{{ h.created_at|utc }}</td><td>{{ h.actor }}</td><td>{{ LABELS.get(h.field, h.field|capitalize) }}</td><td>{{ h.old_value|show(h.field) }}</td><td>{{ h.new_value|show(h.field) }}</td><td>{{ h.reason }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

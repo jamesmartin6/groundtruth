@@ -1,0 +1,15 @@
+<div class="scroll"><table>
+<thead><tr><th>Source</th><th class="num">Rows</th><th class="num">Arrived clean</th><th>Since its last file</th></tr></thead>
+<tbody>
+{% for t in trends %}
+<tr>
+  <td>{{ t.source }}</td><td class="num">{{ t.rows }}</td>
+  <td class="num"><span class="meter"><i style="width:{{ (t.share * 100)|round|int }}%"></i></span> {{ (t.share * 100)|round|int }}%</td>
+  <td>{% if t.change is none %}<span class="quiet">First file</span>
+    {% elif t.change > 0.005 %}<span class="good">Better by {{ (t.change * 100)|round|int }} points</span>
+    {% elif t.change < -0.005 %}<span class="bad">Worse by {{ (-t.change * 100)|round|int }} points</span>
+    {% else %}No change{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+<p class="quiet">Arrived clean means every value in the row was present and believable. Messy formatting does not count against a source.</p>

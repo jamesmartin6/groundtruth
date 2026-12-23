@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Properties{% endblock %}
+{% block content %}
+<h1>Properties</h1>
+<form class="inputs" method="get">
+  <label>Address, city or ZIP <input name="q" value="{{ q }}"></label>
+  <label>Status <select name="status"><option value="">Any</option>{% for k, v in STATUS_LABELS.items() %}<option value="{{ k }}" {{ 'selected' if k == status }}>{{ v }}</option>{% endfor %}</select></label>
+  <button class="button">Search</button><a class="button plain" href="/export.csv">Export clean data</a>
+</form>
+<p class="quiet">Showing {{ properties|length }} of {{ total }}. The export leaves out properties on hold or rejected.</p>
+<div class="scroll"><table>
+<thead><tr><th>Address</th><th>City</th><th>ZIP</th><th class="num">Price</th><th class="num">Beds</th><th class="num">Baths</th><th class="num">Sq ft</th><th>Status</th><th class="num">Rows</th></tr></thead>
+<tbody>{% for p in properties %}{% set v = p['values'] %}<tr>
+<td><a href="/properties/{{ p.id }}">{{ v.address }}</a></td><td>{{ v.city }}, {{ v.state }}</td><td>{{ v.zip|show }}</td><td class="num">{{ v.list_price|show('list_price') }}</td><td class="num">{{ v.beds|show }}</td><td class="num">{{ v.baths|show }}</td><td class="num">{{ v.sqft|show('sqft') }}</td>
+<td><span class="tag {{ p.status }}">{{ STATUS_LABELS[p.status] }}</span>{% if p.possible_duplicate %} <span class="tag">Possible duplicate</span>{% endif %}</td><td class="num">{{ p.record_ids|length }}</td></tr>
+{% else %}<tr><td colspan="9">No properties match. {% if not total %}<a href="/">Import a file</a> to begin.{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
