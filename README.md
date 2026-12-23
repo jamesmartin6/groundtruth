@@ -47,7 +47,7 @@ Expected cost at this scale: $0 on the free plans.
 Needs Python 3.13 and a Postgres database.
 
 ```
-git clone <repo url> groundtruth && cd groundtruth
+git clone https://github.com/jamesmartin6/groundtruth.git && cd groundtruth
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 docker run -d --name groundtruth-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=groundtruth -p 5432:5432 postgres:17
